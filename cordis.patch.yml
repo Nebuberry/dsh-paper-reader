@@ -1,0 +1,19 @@
+# Inserts the paper-reader Host half and its browser half into the profile.
+# The `dsh.client` section of package.json loads ./client.js when the bundle is enabled.
+- insert:
+    - id: paper-reader
+      name: 'dsh-paper-trans'
+      config:
+        # auto: use the DeepSeek account route when signed in, otherwise the
+        # configured DeepSeek API-key route. Both routes call deepseek-flash.
+        visionProvider: auto
+        # Layout recognition needs no long reasoning. off keeps the same
+        # deepseek-flash model while serializing to thinking: { type: 'disabled' }.
+        # Set to low/high/max if a complex page needs more reasoning quality.
+        visionReasoningEffort: off
+        visionMaxTokens: 16384
+        layoutTimeoutMs: 180000
+        translationMaxTokens: 8192
+        translationTimeoutMs: 180000
+        minNativeTextChars: 20
+        cacheDir: ''

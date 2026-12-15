@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Paper reader",
+    "description": "Read English PDF papers inside DeepSeek Harness with on-demand Chinese translation. Open it from the sidebar footer's \"Paper reader\" action or the paper icon in the session header, choose a local PDF, and click a heading or paragraph to translate only that block; click it again to collapse. Images are displayed but never translated. Pages render lazily through PDF.js so the original layout is preserved. Layout recognition sends only the current page image to the official deepseek-flash model through the DeepSeek account route when signed in, otherwise through a configured DeepSeek API-key route; it never uses OCR or another vision model. Translation uses the current default chat model and sends only the clicked block's text. Layouts and translations are cached on this computer per file, page, block, and translation model. Requires a signed-in DeepSeek account or a configured API key; authentication, image-support, and model failures are shown explicitly. Disabling the plugin removes the reader actions, overlay, and model request routes."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "dsh-paper-trans",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Read English PDF papers in DeepSeek Harness with deepseek-flash layout recognition, on-demand Chinese translation, Markdown/KaTeX rendering, and block-level caching.",
+  "license": "MIT",
+  "author": "Nebuberry",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "pdf",
+    "paper-reader",
+    "translation",
+    "markdown",
+    "katex"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nebuberry/dsh-paper-reader.git"
+  },
+  "homepage": "https://github.com/Nebuberry/dsh-paper-reader#readme",
+  "bugs": {
+    "url": "https://github.com/Nebuberry/dsh-paper-reader/issues"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "host",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "bench": "node scripts/bench-page.mjs",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "test": "node --test --test-isolation=none test/*.test.js",
+    "check": "node scripts/check-package.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "esbuild": "^0.25.0",
+    "katex": "^0.18.10",
+    "marked": "^18.4.2",
+    "marked-katex-extension": "^5.1.13",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "4.10.38"
+  }
+}
